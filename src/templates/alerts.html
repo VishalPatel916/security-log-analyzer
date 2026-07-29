@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block header %}All Alerts{% endblock %}
+
+{% block content %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>IP</th>
+            <th>Attack Type</th>
+            <th>Severity</th>
+            <th>Reason</th>
+            <th>Recommendation</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.timestamp }}</td>
+            <td>{{ alert.ip }}</td>
+            <td>{{ alert.attack_type }}</td>
+            <td><span class="badge {{ alert.severity }}">{{ alert.severity }}</span></td>
+            <td>{{ alert.reason }}</td>
+            <td>{{ alert.recommendation }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

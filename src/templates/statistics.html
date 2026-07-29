@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block header %}Advanced Statistics{% endblock %}
+
+{% block content %}
+<div class="charts-row">
+    <div class="chart-container full-width">
+        <canvas id="timelineChart"></canvas>
+    </div>
+</div>
+<div class="charts-row">
+    <div class="chart-container">
+        <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="chart-container">
+        <canvas id="topIpChart"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        loadDashboardCharts(true);
+    });
+</script>
+{% endblock %}

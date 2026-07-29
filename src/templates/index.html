@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block header %}Security Overview{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Attacks</h3>
+        <p class="stat-value">{{ stats.total_attacks }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Suspicious IPs</h3>
+        <p class="stat-value">{{ stats.suspicious_ips }}</p>
+    </div>
+    <div class="stat-card warning">
+        <h3>Critical Alerts</h3>
+        <p class="stat-value">{{ stats.critical_alerts }}</p>
+    </div>
+</div>
+
+<div class="charts-row">
+    <div class="chart-container">
+        <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="chart-container">
+        <canvas id="timelineChart"></canvas>
+    </div>
+</div>
+
+<h2>Latest Alerts</h2>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>IP</th>
+            <th>Attack Type</th>
+            <th>Severity</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.timestamp }}</td>
+            <td>{{ alert.ip }}</td>
+            <td>{{ alert.attack_type }}</td>
+            <td><span class="badge {{ alert.severity }}">{{ alert.severity }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        loadDashboardCharts();
+    });
+</script>
+{% endblock %}

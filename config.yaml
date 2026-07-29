@@ -1,0 +1,26 @@
+# Configuration for Security Log Analyzer
+
+# Detection thresholds
+failed_login_threshold: 5
+time_window_minutes: 5
+port_scan_threshold: 20
+port_scan_window_minutes: 1
+http_error_threshold: 15
+http_error_window_minutes: 2
+
+# Directories
+report_directory: "reports"
+log_directory: "logs"
+
+# Logging configuration
+log_level: "INFO"
+log_retention_days: 7
+
+# Geolocation API (set to empty to disable)
+# Using ip-api.com, it allows up to 45 requests per minute for free without an API key
+geoip_api_url: "http://ip-api.com/json/"
+
+# Dashboard Configuration
+dashboard_port: 5050
+dashboard_host: "127.0.0.1"
+dashboard_debug: false

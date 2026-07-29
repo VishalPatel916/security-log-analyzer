@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  analyzer-dashboard:
+    build: .
+    ports:
+      - "5050:5050"
+    volumes:
+      - ./sample_logs:/app/sample_logs
+      - ./reports:/app/reports
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - FLASK_ENV=production
+    command: python src/main.py --dashboard

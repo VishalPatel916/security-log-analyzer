@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block header %}Upload Log File{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <p>Upload a log file (Apache access/error or Linux auth/syslog) to analyze it.</p>
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <input type="file" name="file" accept=".log,.txt" required>
+        <button type="submit" class="btn">Analyze</button>
+    </form>
+</div>
+{% endblock %}
